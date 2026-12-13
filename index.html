@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Kamu 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Poppins', sans-serif; background: #0b0b2a; overflow: hidden; }
+
+  .layar {
+    position: fixed; inset: 0;
+    transition: opacity 1s ease, visibility 1s;
+  }
+  .sembunyi { opacity: 0; visibility: hidden; }
+
+  /* ===== HALAMAN 1: AMPLOP & BINTANG ===== */
+  #pembuka {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 50px;
+    background: radial-gradient(circle at bottom, #2b1a4f 0%, #0b0b2a 70%);
+  }
+  .bintang {
+    position: absolute; color: #fff6b7; pointer-events: none;
+    animation: kelip ease-in-out infinite;
+  }
+  @keyframes kelip {
+    0%, 100% { opacity: .2; transform: scale(.7); }
+    50%      { opacity: 1;  transform: scale(1.2); }
+  }
+
+  #amplop {
+    position: relative; width: 260px; height: 170px;
+    border: 0; background: none; cursor: pointer;
+    animation: melayang 2.5s ease-in-out infinite;
+  }
+  @keyframes melayang {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50%      { transform: translateY(-16px) rotate(2deg); }
+  }
+  .belakang, .depan, .tutup, .surat { position: absolute; left: 0; display: block; }
+  .belakang { inset: 0; background: #d9486e; border-radius: 8px; }
+  .surat {
+    left: 15px; top: 12px; width: 230px; height: 140px; z-index: 1;
+    background: #fff; border-radius: 6px; font-size: 40px; line-height: 90px;
+    transition: transform .8s ease .5s;
+  }
+  .depan {
+    inset: 0; z-index: 2; background: #ff7a9c; border-radius: 0 0 8px 8px;
+    clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+  }
+  .tutup {
+    top: 0; width: 100%; height: 100px; z-index: 3; background: #ff5c85;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top; transition: transform .6s ease, z-index 0s .3s;
+  }
+  .segel { position: absolute; top: 68px; left: 50%; transform: translateX(-50%); z-index: 4; font-size: 34px; transition: opacity .3s; }
+
+  #amplop.buka { animation: none; }
+  #amplop.buka .tutup { transform: rotateX(180deg); z-index: 0; }
+  #amplop.buka .surat { transform: translateY(-90px); }
+  #amplop.buka .segel { opacity: 0; }
+
+  .petunjuk { color: #fff; letter-spacing: 1px; animation: kedip 1.6s ease-in-out infinite; }
+  @keyframes kedip { 50% { opacity: .35; } }
+
+  /* ===== HALAMAN 2: UCAPAN ===== */
+  #ucapan { background: #fff; overflow-y: auto; }
+  .isi {
+    position: relative; z-index: 2;
+    max-width: 650px; margin: 0 auto; padding: 70px 24px 90px; text-align: center;
+  }
+  h1 { font-family: 'Dancing Script', cursive; font-size: clamp(40px, 10vw, 68px); color: #e63968; line-height: 1.2; margin-bottom: 30px; }
+  #paragraf p { color: #4a3b42; font-size: 17px; line-height: 1.9; margin-bottom: 20px; font-weight: 300; }
+
+  .kata { display: inline-block; white-space: nowrap; }
+  .huruf { opacity: 0; transition: opacity .35s; }
+  .huruf.muncul { opacity: 1; }
+
+  .love {
+    position: fixed; top: -40px; z-index: 1; pointer-events: none;
+    animation: jatuh linear forwards;
+  }
+  @keyframes jatuh {
+    to { transform: translateY(110vh) rotate(360deg); }
+  }
+
+  /* ===== PLAYLIST ===== */
+  #playlist { display: none; margin-top: 60px; }
+  #playlist.tampil { display: block; }
+  .ajakan { color: #e63968; margin-bottom: 70px; animation: kedip 1.6s ease-in-out infinite; }
+  h2 { font-family: 'Dancing Script', cursive; font-size: 42px; color: #e63968; margin-bottom: 24px; }
+  .kartu {
+    display: flex; align-items: center; gap: 16px; text-align: left;
+    background: #fff0f4; border-radius: 16px; padding: 12px; margin-bottom: 14px;
+    box-shadow: 0 4px 14px rgba(230, 57, 104, .15);
+    opacity: 0; transform: translateY(40px);
+    transition: opacity .8s ease, transform .8s ease;
+  }
+  .kartu.muncul { opacity: 1; transform: none; }
+  .sampul {
+    width: 72px; height: 72px; flex-shrink: 0; border-radius: 10px; overflow: hidden;
+    background: #ffc2d1; display: grid; place-items: center; font-size: 28px; position: relative;
+  }
+  .sampul img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .judul-lagu { color: #4a3b42; font-weight: 400; }
+  .penyanyi { color: #9a7f89; font-size: 14px; }
+  .spotify {
+    display: inline-block; margin-top: 24px; padding: 14px 28px; border-radius: 50px;
+    background: #1db954; color: #fff; text-decoration: none; font-weight: 400;
+  }
+  #tombolMusik {
+    position: fixed; right: 16px; bottom: 16px; z-index: 5; display: none;
+    width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer;
+    background: #e63968; color: #fff; font-size: 20px;
+  }
+
+  /* ===== PENUTUP ===== */
+  #penutup { margin-top: 90px; min-height: 480px; }
+  #pasangan { width: 100%; max-width: 320px; overflow: visible; }
+  .cowok, .cewek { opacity: 0; transition: transform 2s ease-out, opacity 1s; }
+  .cowok { transform: translateX(-70px); }
+  .cewek { transform: translateX(70px); }
+  #penutup.mulai .cowok, #penutup.mulai .cewek { opacity: 1; transform: none; }
+  .hati { opacity: 0; transform-box: fill-box; transform-origin: center; }
+  #penutup.mulai .hati { animation: naik 3s ease-out 2s infinite; }
+  #penutup.mulai .hati:nth-of-type(2) { animation-delay: 3s; }
+  #penutup.mulai .hati:nth-of-type(3) { animation-delay: 4s; }
+  @keyframes naik {
+    0%   { opacity: 0; transform: translateY(20px) scale(.5); }
+    30%  { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-45px) scale(1.2); }
+  }
+  #kataAkhir { font-family: 'Dancing Script', cursive; font-size: 30px; color: #e63968; line-height: 1.6; margin-top: 24px; }
+</style>
+</head>
+<body>
+
+  <section id="pembuka" class="layar">
+    <button id="amplop" aria-label="Buka amplop">
+      <span class="belakang"></span>
+      <span class="surat">💖</span>
+      <span class="depan"></span>
+      <span class="tutup"></span>
+      <span class="segel">❤️</span>
+    </button>
+    <p class="petunjuk">Tekan amplopnya</p>
+  </section>
+
+  <section id="ucapan" class="layar sembunyi">
+    <div class="isi">
+      <h1 id="judul"></h1>
+      <div id="paragraf"></div>
+
+      <div id="playlist">
+        <p class="ajakan">Scroll ke bawah</p>
+        <h2>Songs remind me of you 🎶</h2>
+        <div id="daftarLagu"></div>
+        <a id="tombolSpotify" class="spotify" target="_blank" rel="noopener">Buka playlist di Spotify</a>
+
+        <div id="penutup">
+          <svg id="pasangan" viewBox="0 0 320 260" role="img" aria-label="Cowok dan cewek bergandengan tangan">
+            <ellipse cx="160" cy="244" rx="120" ry="8" fill="#ffe0e8"/>
+
+            <g class="cowok">
+              <path d="M108 180 L102 238 M126 180 L132 238" stroke="#34466b" stroke-width="13" stroke-linecap="round" fill="none"/>
+              <path d="M97 130 L80 172" stroke="#5b8def" stroke-width="11" stroke-linecap="round"/>
+              <rect x="94" y="116" width="46" height="72" rx="18" fill="#5b8def"/>
+              <path d="M134 130 L160 170" stroke="#5b8def" stroke-width="11" stroke-linecap="round"/>
+              <circle cx="117" cy="86" r="28" fill="#ffd7b5"/>
+              <path d="M89 86 Q86 52 120 55 Q150 58 145 86 Q132 68 89 86Z" fill="#3b2a26"/>
+              <path d="M104 88 q5 -6 10 0 M124 88 q5 -6 10 0 M111 99 q8 8 16 0" stroke="#3b2a26" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            </g>
+
+            <g class="cewek">
+              <path d="M172 85 Q170 48 204 52 Q238 50 236 95 L242 140 Q205 155 166 140Z" fill="#5a3528"/>
+              <path d="M193 200 L191 238 M215 200 L217 238" stroke="#ffd7b5" stroke-width="10" stroke-linecap="round"/>
+              <path d="M220 132 L240 172" stroke="#ffd7b5" stroke-width="9" stroke-linecap="round"/>
+              <path d="M188 118 Q204 110 220 118 L240 205 Q204 216 168 205Z" fill="#ff7a9c"/>
+              <path d="M188 132 L160 170" stroke="#ffd7b5" stroke-width="9" stroke-linecap="round"/>
+              <circle cx="204" cy="88" r="27" fill="#ffd7b5"/>
+              <path d="M177 86 Q180 56 208 60 Q232 64 232 88 Q205 84 196 68 Q190 82 177 86Z" fill="#5a3528"/>
+              <path d="M189 91 q5 -6 10 0 M209 91 q5 -6 10 0 M196 101 q8 8 16 0" stroke="#3b2a26" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <circle cx="160" cy="171" r="7" fill="#ffd7b5"/>
+            </g>
+
+            <text class="hati" x="148" y="55" font-size="24">❤️</text>
+            <text class="hati" x="120" y="35" font-size="16">💕</text>
+            <text class="hati" x="180" y="30" font-size="18">💗</text>
+          </svg>
+          <p id="kataAkhir"></p>
+        </div>
+      </div>
+    </div>
+    <button id="tombolMusik" aria-label="Putar atau jeda musik">⏸</button>
+  </section>
+
+  <audio id="musik" src="musik/backsound.mp3" loop preload="auto"></audio>
+
+<script>
+// =====================================================
+//   GANTI TULISAN DI SINI
+// =====================================================
+const JUDUL = "Happy Birthday, Love 🎂";
+
+const PARAGRAF = [
+  "i hope life gets kinder to you as you grow older. may every step you take lead you closer to your dreams, may every difficult day teach you something beautiful, and may you always find reasons to be happy even in the smallest things.",
+  "i hope you never lose the beautiful person you are today. i wish i could give you the whole world, but for now, i'll give you all the love and support i have. let's make more memories together, okay?",
+  "here's to you and all the beautiful things waiting ahead.",
+  "i love you! ❤️"
+];
+
+const KECEPATAN = 40; // makin besar = makin pelan (milidetik per huruf)
+
+// Tempel link playlist Spotify kamu di antara tanda kutip
+const LINK_SPOTIFY = "https://open.spotify.com/playlist/3aH1Fz8Gbb56YNY18jJMqG?si=c0849e1913654257";
+
+const KATA_TERAKHIR = "semoga aku masih jadi orang yang bisa nemenin kamu di setiap pertambahan usiamu. I love you ❤️";
+
+// 11 lagu. Foto taruh di folder "foto" dengan nama 1.jpg sampai 11.jpg
+const LAGU = [
+  { judul: "Hanya Untuk-Mu",  penyanyi: "Ten2Five", foto: "foto/1.jpeg" },
+  { judul: "Dewi",  penyanyi: "Alexa", foto: "foto/2.jpeg" },
+  { judul: "Kisah Romantis",  penyanyi: "Glen Fredly", foto: "foto/3.jpg" },
+  { judul: "Cantik",  penyanyi: "Kahitna", foto: "foto/4.jpeg" },
+  { judul: "Anugerah Terindah Yang Pernah Kumiliki",  penyanyi: "Sheila On 7", foto: "foto/5.jpeg" },
+  { judul: "Untuk Perempuan Yang Sedang Dalam Pelukan",  penyanyi: "Payung Teduh", foto: "foto/6.jpeg" },
+  { judul: "I love You 3000",  penyanyi: "Stephanie Poetri", foto: "foto/7.jpeg" },
+  { judul: "It's You",  penyanyi: "Sezairi", foto: "foto/8.jpg" },
+  { judul: "Sayap Pelindungmu",  penyanyi: "TheOvertunes", foto: "foto/9.jpeg" },
+  { judul: "Untukku", penyanyi: "Chrisye", foto: "foto/10.jpeg" },
+  { judul: "Aku Milikmu", penyanyi: "Dewa 19", foto: "foto/11.jpeg" }
+];
+// =====================================================
+
+const pembuka = document.getElementById("pembuka");
+const ucapan  = document.getElementById("ucapan");
+const amplop  = document.getElementById("amplop");
+
+// Bintang bertebaran
+for (let i = 0; i < 90; i++) {
+  const b = document.createElement("span");
+  b.className = "bintang";
+  b.textContent = Math.random() > 0.7 ? "✦" : "•";
+  b.style.left = Math.random() * 100 + "%";
+  b.style.top = Math.random() * 100 + "%";
+  b.style.fontSize = 6 + Math.random() * 16 + "px";
+  b.style.animationDuration = 1.5 + Math.random() * 3 + "s";
+  b.style.animationDelay = Math.random() * 3 + "s";
+  pembuka.appendChild(b);
+}
+
+// Hujan love
+function buatLove() {
+  if (document.hidden) return;
+  const love = document.createElement("span");
+  const pilihan = ["❤️", "💕", "💗", "💖", "🩷"];
+  love.className = "love";
+  love.textContent = pilihan[Math.floor(Math.random() * pilihan.length)];
+  love.style.left = Math.random() * 95 + "%";
+  love.style.fontSize = 14 + Math.random() * 18 + "px";
+  love.style.opacity = 0.35 + Math.random() * 0.5;
+  love.style.animationDuration = 4 + Math.random() * 4 + "s";
+  love.addEventListener("animationend", () => love.remove());
+  ucapan.appendChild(love);
+}
+
+// Pecah teks jadi huruf tersembunyi, supaya posisi kata tidak loncat-loncat
+function siapkanHuruf(elemen, teks) {
+  const daftar = [];
+  teks.split(" ").forEach((kata, i) => {
+    if (i > 0) elemen.appendChild(document.createTextNode(" "));
+    const bungkus = document.createElement("span");
+    bungkus.className = "kata";
+    for (const karakter of kata) {
+      // karakter tambahan emoji digabung ke huruf sebelumnya
+      if (karakter === "\uFE0F" && daftar.length) {
+        daftar[daftar.length - 1].textContent += karakter;
+        continue;
+      }
+      const h = document.createElement("span");
+      h.className = "huruf";
+      h.textContent = karakter;
+      bungkus.appendChild(h);
+      daftar.push(h);
+    }
+    elemen.appendChild(bungkus);
+  });
+  return daftar;
+}
+
+const tunggu = ms => new Promise(selesai => setTimeout(selesai, ms));
+
+async function ketik(daftar) {
+  for (const h of daftar) {
+    h.classList.add("muncul");
+    // layar ikut turun kalau tulisannya sudah sampai bawah
+    if (h.getBoundingClientRect().bottom > window.innerHeight - 50) {
+      ucapan.scrollBy({ top: 60, behavior: "smooth" });
+    }
+    const jeda = ".!?,".includes(h.textContent) ? KECEPATAN * 5 : KECEPATAN;
+    await tunggu(jeda);
+  }
+}
+
+async function mulaiTulisan() {
+  const judul = siapkanHuruf(document.getElementById("judul"), JUDUL);
+  const isi = PARAGRAF.map(teks => {
+    const p = document.createElement("p");
+    document.getElementById("paragraf").appendChild(p);
+    return siapkanHuruf(p, teks);
+  });
+
+  await tunggu(1200);
+  await ketik(judul);
+  for (const huruf of isi) {
+    await tunggu(600);
+    await ketik(huruf);
+  }
+
+  await tunggu(800);
+  document.getElementById("playlist").classList.add("tampil");
+  kartuKartu.forEach(k => pengamat.observe(k));
+  pengamatPenutup.observe(penutup);
+}
+
+// Buat card untuk setiap lagu
+function el(tag, kelas, teks) {
+  const e = document.createElement(tag);
+  e.className = kelas;
+  if (teks) e.textContent = teks;
+  return e;
+}
+
+const kartuKartu = LAGU.map(lagu => {
+  const kartu = el("div", "kartu");
+  const sampul = el("div", "sampul", "🎵");
+  const gambar = document.createElement("img");
+  gambar.src = lagu.foto;
+  gambar.alt = lagu.judul;
+  gambar.onerror = () => gambar.remove(); // kalau foto belum ada, tampil ikon
+  sampul.appendChild(gambar);
+  const teks = document.createElement("div");
+  teks.append(el("p", "judul-lagu", lagu.judul), el("p", "penyanyi", lagu.penyanyi));
+  kartu.append(sampul, teks);
+  document.getElementById("daftarLagu").appendChild(kartu);
+  return kartu;
+});
+document.getElementById("tombolSpotify").href = LINK_SPOTIFY;
+
+// Card muncul satu per satu saat ter-scroll
+let antrean = 0;
+const pengamat = new IntersectionObserver(daftar => {
+  daftar.filter(d => d.isIntersecting).forEach(d => {
+    pengamat.unobserve(d.target);
+    setTimeout(() => { d.target.classList.add("muncul"); antrean--; }, antrean++ * 350);
+  });
+}, { root: ucapan, threshold: 0.3 });
+
+// Penutup: pasangan muncul, lalu kata terakhir diketik
+const penutup = document.getElementById("penutup");
+const pengamatPenutup = new IntersectionObserver(async ([d]) => {
+  if (!d.isIntersecting) return;
+  pengamatPenutup.disconnect();
+  penutup.classList.add("mulai");
+  const huruf = siapkanHuruf(document.getElementById("kataAkhir"), KATA_TERAKHIR);
+  await tunggu(2200);
+  await ketik(huruf);
+}, { root: ucapan, threshold: 0.4 });
+
+// Backsound
+const musik = document.getElementById("musik");
+const tombolMusik = document.getElementById("tombolMusik");
+musik.volume = 0.6;
+musik.addEventListener("play",  () => tombolMusik.textContent = "⏸");
+musik.addEventListener("pause", () => tombolMusik.textContent = "▶");
+tombolMusik.addEventListener("click", () => {
+  if (musik.paused) musik.play().catch(() => {});
+  else musik.pause();
+});
+
+amplop.addEventListener("click", async () => {
+  // harus dipanggil langsung saat diklik, kalau tidak browser memblokir suara
+  tombolMusik.style.display = "block";
+  musik.play().catch(() => tombolMusik.textContent = "▶");
+  amplop.disabled = true;
+  amplop.classList.add("buka");
+  await tunggu(1800);
+  pembuka.classList.add("sembunyi");
+  ucapan.classList.remove("sembunyi");
+  setInterval(buatLove, 250);
+  mulaiTulisan();
+});
+</script>
+</body>
+</html>
